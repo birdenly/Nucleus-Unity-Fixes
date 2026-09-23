@@ -1,7 +1,7 @@
 # NucleusUnityFixes_il2cpp
 
 Download the latest BepInEx IL2CPP build here:
-https://builds.bepinex.dev/projects/bepinex_be
+https://builds.bepinex.dev/projects/bepinex_be (latest test version: 5b766a3 from 01/09/26)
 
 This always force windowed mode, combo with `-popupwindow` to keep it borderless without snapping back to a normal windowed state.
 
