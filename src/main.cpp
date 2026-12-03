@@ -18,16 +18,21 @@ ULONGLONG lastTick = 0;
 bool callback(const Method* m) {
     if (api.method_get_param_count(m) != 0) return false;
     const char* n = api.method_get_name(m);
+    if (!n) return false;
     return std::strcmp(n, "Update") == 0 || std::strcmp(n, "LateUpdate") == 0 ||
            std::strcmp(n, "FixedUpdate") == 0 || std::strcmp(n, "Awake") == 0 ||
            std::strcmp(n, "Start") == 0;
 }
 
 bool sceneEvent(const Method* m) {
-    if (std::strcmp(api.method_get_name(m), "Internal_ActiveSceneChanged") != 0) return false;
+    const char* n = api.method_get_name(m);
+    if (!n || std::strcmp(n, "Internal_ActiveSceneChanged") != 0) return false;
     auto c = api.method_get_class(m);
-    return c && std::strcmp(api.class_get_name(c), "SceneManager") == 0 &&
-           std::strcmp(api.class_get_namespace(c), "UnityEngine.SceneManagement") == 0;
+    if (!c) return false;
+    const char* cn = api.class_get_name(c);
+    const char* ns = api.class_get_namespace(c);
+    return cn && ns && std::strcmp(cn, "SceneManager") == 0 &&
+           std::strcmp(ns, "UnityEngine.SceneManagement") == 0;
 }
 
 Object* onInvoke(const Method* m, void* obj, void** args, Object** exception) {
@@ -56,9 +61,15 @@ Object* onInvoke(const Method* m, void* obj, void** args, Object** exception) {
 
     bool quitting = false;
     auto owner = api.method_get_class(m);
-    if (owner && std::strcmp(api.class_get_namespace(owner), "UnityEngine") == 0 &&
-        std::strcmp(api.class_get_name(owner), "Application") == 0) {
-        quitting = std::strcmp(api.method_get_name(m), "Internal_ApplicationQuit") == 0;
+    if (owner) {
+        const char* ns = api.class_get_namespace(owner);
+        const char* cn = api.class_get_name(owner);
+        const char* mn = api.method_get_name(m);
+        if (ns && cn && mn &&
+            std::strcmp(ns, "UnityEngine") == 0 &&
+            std::strcmp(cn, "Application") == 0) {
+            quitting = std::strcmp(mn, "Internal_ApplicationQuit") == 0;
+        }
     }
     if (quitting) flushPrefs();
 

@@ -145,7 +145,9 @@ Class* Api::klass(const char* ns, const char* name, const char* hint) {
         if (context.failed) throw std::runtime_error("Cannot enumerate Mono assemblies");
         for (auto a : context.list) {
             auto image = assembly_get_image(a);
-            if (!image || (hint && std::string(image_get_name(image)) != hint)) continue;
+            if (!image) continue;
+            const char* imName = image_get_name(image);
+            if (hint && (!imName || std::string(imName) != hint)) continue;
             if (auto c = class_from_name(image, ns, name)) return c;
         }
         return nullptr;
@@ -155,7 +157,9 @@ Class* Api::klass(const char* ns, const char* name, const char* hint) {
     const auto** a = il2cpp_domain_get_assemblies(domain_get(), &count);
     for (size_t i = 0; i < count; ++i) {
         auto im = assembly_get_image(a[i]);
-        if (!im || (hint && std::string(image_get_name(im)) != hint)) continue;
+        if (!im) continue;
+        const char* imName = image_get_name(im);
+        if (hint && (!imName || std::string(imName) != hint)) continue;
         if (auto c = class_from_name(im, ns, name)) return c;
     }
     return nullptr;
