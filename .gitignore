@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Native ASI build outputs and archives
+build/
+dist/
+*.asi
+*.zip
