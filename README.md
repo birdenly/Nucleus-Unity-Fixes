@@ -1,6 +1,6 @@
 # Nucleus-Unity-Fixes
 
-**Nucleus-Unity-Fixes** is a standalone native C++ ASI plugin for [Nucleus Co-op](https://github.com/SplitScreen-Me/splitscreenme-nucleus) or standalone use that automatically detects **Unity Mono** and **Unity IL2CPP** games (no BepInEx or MelonLoader required) and applies split-screen fixes via command-line arguments.
+**Nucleus-Unity-Fixes** is a standalone native C++ ASI plugin for [Nucleus Co-op](https://github.com/SplitScreen-Me/splitscreenme-nucleus) or standalone use that automatically detects **Unity Mono** and **Unity IL2CPP** games (no BepInEx or MelonLoader required) and applies general fixes via command-line arguments.
 
 If you want to give a thanks: https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actually for different non-AI projects I do.
 
@@ -38,10 +38,10 @@ If you want to give a thanks: https://ko-fi.com/birden. No perks or help will be
 |---|---|
 | `-screen-width <X>` | Sets the target window width (`64`–`32768`, default `1280`). |
 | `-screen-height <X>` | Sets the target window height (`64`–`32768`, default `720`). |
-| `-nuf-screenlock <0\|1>` | Blocks in-game `Screen.SetResolution` / fullscreen changes after initial setup (default `1`). |
+| `-screenlock <0\|1>` | Blocks in-game `Screen.SetResolution` / fullscreen changes after initial setup (default `1`). |
 | `-aspect <X.0>` | Sets the 3D camera aspect ratio (`Camera.aspect`). |
 | `-fov <X>` | Sets the field of view for the main camera (`Camera.fieldOfView`, `0`–`179`). |
-| `-nuf-forceperspective <0\|1>` | Forces `Camera.orthographic = false` before applying `-fov` (default `0`). |
+| `-forceperspective <0\|1>` | Forces `Camera.orthographic = false` before applying `-fov` (default `0`). |
 | `-playersave <Name>` | Isolates `Application.persistentDataPath` and `PlayerPrefs` into `NC_Saves/<Name>/`. |
 | `-uiautoscale <0\|1>` | Configures `CanvasScaler` components to `ScaleWithScreenSize` + `Expand` (default `0`). |
 | `-ui <X>` | Scales the `CanvasScaler` reference resolution (`1920/X`, `1080/X`, default `1`). |

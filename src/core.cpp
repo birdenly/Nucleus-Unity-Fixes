@@ -32,7 +32,7 @@ Config parseArgs(const std::vector<std::string>& a) {
     for(size_t i=1;i<a.size();++i) {
         auto k=lower(a[i]);
         if(k!="-screen-width" && k!="-screen-height" && k!="-aspect" && k!="-playersave" &&
-           k!="-uiautoscale" && k!="-ui" && k!="-fpslimit" && k!="-injectdlls" && k!="-fov" && k!="-nuf-forceperspective" && k!="-nuf-screenlock") continue;
+           k!="-uiautoscale" && k!="-ui" && k!="-fpslimit" && k!="-injectdlls" && k!="-fov" && k!="-forceperspective" && k!="-screenlock") continue;
         if(++i==a.size()) throw std::runtime_error("Missing value for "+k);
         const auto& v=a[i];
         if(k=="-screen-width") c.width=number<int>(v,64,32768);
@@ -40,8 +40,8 @@ Config parseArgs(const std::vector<std::string>& a) {
         else if(k=="-aspect") { c.aspect=number<float>(v,0,32); if(c.aspect>0 && c.aspect<0.05f) throw std::runtime_error("Aspect too small"); }
         else if(k=="-playersave") { if(!validPlayer(v)) throw std::runtime_error("Invalid player folder name"); c.player=v; }
         else if(k=="-uiautoscale") c.uiAuto=number<int>(v,0,1)!=0;
-        else if(k=="-nuf-forceperspective") c.forcePerspective=number<int>(v,0,1)!=0;
-        else if(k=="-nuf-screenlock") c.screenLock=number<int>(v,0,1)!=0;
+        else if(k=="-forceperspective") c.forcePerspective=number<int>(v,0,1)!=0;
+        else if(k=="-screenlock") c.screenLock=number<int>(v,0,1)!=0;
         else if(k=="-ui") c.uiScale=number<float>(v,0.05f,20.f);
         else if(k=="-fpslimit") c.fps=number<int>(v,0,1000);
         else if(k=="-fov") c.fov=number<float>(v,0,179);
