@@ -2,7 +2,7 @@
 
 **NucleusUnityFixes** is a standalone native C++ ASI helper plugin for [Nucleus Co-op](https://github.com/SplitScreen-Me/splitscreenme-nucleus) that automatically detects **Unity Mono** and **Unity IL2CPP** games (no BepInEx or MelonLoader required) and applies split-screen fixes via command-line arguments.
 
-If you want to give a thanks: https://ko-fi.com/birden
+If you want to give a thanks: https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actually for different non-AI projects I do.
 
 ---
 
