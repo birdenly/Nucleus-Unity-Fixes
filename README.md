@@ -1,71 +1,76 @@
 # Nucleus-Unity-Fixes
 
-**Nucleus-Unity-Fixes** is a standalone native C++ ASI plugin for [Nucleus Co-op](https://github.com/SplitScreen-Me/splitscreenme-nucleus) or standalone use that automatically detects **Unity Mono** and **Unity IL2CPP** games (no BepInEx or MelonLoader required) and applies general fixes via command-line arguments.
+Nucleus-Unity-Fixes is an ASI plugin for [Nucleus Co-op](https://github.com/SplitScreen-Me/splitscreenme-nucleus) or standalone use that adds common split-screen and window fixes to Unity games via command-line arguments.
+
+It automatically detects both **Unity Mono** and **Unity IL2CPP** games without needing BepInEx or MelonLoader.
 
 If you want to give a thanks: https://ko-fi.com/birden. No perks or help will be given to this, Ko-fi is actually for different non-AI projects I do.
 
 ---
 
-## Features
+## What It Does
 
-- **Unified Mono & IL2CPP Backend:** Single `NucleusUnityFixes.asi` binary (available in `x64` and `x86`) that automatically detects `GameAssembly.dll` (IL2CPP) or `mono*.dll` (Mono) at runtime.
-- **Forced Windowed Mode & Screen Lock:** Applies the requested resolution in windowed mode and hooks Unity's `Screen.SetResolution` / `fullScreenMode` calls so games cannot snap back to fullscreen or fight Nucleus window sizing (combine with `-popupwindow` for borderless).
-- **Run In Background:** Keeps unfocused Unity game instances running smoothly.
-- **Per-Player Save & PlayerPrefs Isolation:** Redirects `Application.persistentDataPath` and `PlayerPrefs` into isolated `NC_Saves/<player>/prefs.json` folders with file locking and atomic writes.
-- **Camera & UI Fixes:** Adjusts camera aspect ratio, FOV, and `CanvasScaler` UI auto-scaling.
-- **FPS Limiter & VSync Control:** Disables VSync and sets `Application.targetFrameRate`.
-- **Extra DLL Injection:** Optionally loads additional DLLs via `-injectdlls`.
-- **Secondary Process Filtering:** Ignores crash reporter executables (`UnityCrashHandler*.exe`, `CrashReport*.exe`).
+- **Works on Mono & IL2CPP:** Automatically detects which Unity runtime the game uses — one `.asi` works for both.
+- **Windowed Mode & Screen Lock:** Starts the game at your chosen resolution in windowed mode and stops it from snapping back to fullscreen or fighting Nucleus window sizing.
+- **Run in Background:** Keeps Unity games running smoothly even when their window is not in focus.
+- **Per-Player Saves:** Separates each player's game saves and settings into `NC_Saves\<player>\` so instances do not overwrite each other.
+- **Camera & UI Adjustments:** Lets you fix stretched cameras (aspect ratio and FOV) and scale the in-game UI for split-screen.
+- **FPS Cap & Extra DLLs:** Disables VSync, caps frame rate, and can load extra DLLs at launch if needed.
 
 ---
 
-## Installation
+## How to Use
 
 1. Download `Nucleus-Unity-Fixes.zip` from the [Releases](../../releases) page.
-2. Select the binary matching your game's architecture:
+2. Pick the `.asi` file that matches your game:
    - 64-bit games: `x64\NucleusUnityFixes.asi`
    - 32-bit games: `x86\NucleusUnityFixes.asi`
-3. Place `NucleusUnityFixes.asi` alongside the game's main `.exe`.
-4. Install [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader):
-   - Place the ASI Loader DLL in the same folder, renamed to a DLL loaded by the game (e.g. `dinput8.dll`, `dsound.dll`, `winmm.dll`).
-   - Avoid `winhttp.dll` (BepInEx/Doorstop) or `version.dll` (MelonLoader) if using those mod loaders.
+3. Copy `NucleusUnityFixes.asi` into the game's folder (next to the `.exe`).
+4. Install [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) in the same folder, renamed to a DLL the game loads (for example `dinput8.dll`, `dsound.dll`, or `winmm.dll`).
+   - If you also use BepInEx or MelonLoader, avoid `winhttp.dll` (BepInEx) and `version.dll` (MelonLoader).
+5. Pass the arguments you want when launching the game.
 
 ---
 
 ## Command-Line Arguments
 
-| Argument | Description |
+| Argument | What it does |
 |---|---|
-| `-screen-width <X>` | Sets the target window width (`64`–`32768`, default `1280`). |
-| `-screen-height <X>` | Sets the target window height (`64`–`32768`, default `720`). |
-| `-screenlock <0\|1>` | Blocks in-game `Screen.SetResolution` / fullscreen changes after initial setup (default `1`). |
-| `-aspect <X.0>` | Sets the 3D camera aspect ratio (`Camera.aspect`). |
-| `-fov <X>` | Sets the field of view for the main camera (`Camera.fieldOfView`, `0`–`179`). |
-| `-forceperspective <0\|1>` | Forces `Camera.orthographic = false` before applying `-fov` (default `0`). |
-| `-playersave <Name>` | Isolates `Application.persistentDataPath` and `PlayerPrefs` into `NC_Saves/<Name>/`. |
-| `-uiautoscale <0\|1>` | Configures `CanvasScaler` components to `ScaleWithScreenSize` + `Expand` (default `0`). |
-| `-ui <X>` | Scales the `CanvasScaler` reference resolution (`1920/X`, `1080/X`, default `1`). |
-| `-fpslimit <X>` | Disables VSync (`vSyncCount = 0`) and sets `Application.targetFrameRate` (`0`–`1000`). |
-| `-injectdlls <A,B,C>` | Loads additional DLLs in order via `LoadLibraryExW`. |
+| `-screen-width <X>` | Sets the window width (`64`–`32768`, default `1280`). |
+| `-screen-height <X>` | Sets the window height (`64`–`32768`, default `720`). |
+| `-screenlock <0\|1>` | Prevents the game from changing resolution or switching back to fullscreen after startup (default `1`). |
+| `-aspect <X.0>` | Forces the 3D camera aspect ratio (for example `1.777` for 16:9). |
+| `-fov <X>` | Sets the camera field of view (`0`–`179`). |
+| `-forceperspective <0\|1>` | Switches orthographic cameras to perspective mode before applying `-fov` (default `0`). |
+| `-playersave <Name>` | Separates this player's saves and preferences into `NC_Saves/<Name>/`. |
+| `-uiautoscale <0\|1>` | Automatically adjusts Unity UI canvases so menus fit split-screen windows (default `0`). |
+| `-ui <X>` | Scales the UI size (default `1`; higher values make UI elements larger/smaller depending on the game). |
+| `-fpslimit <X>` | Turns off VSync and caps the game's FPS (`0`–`1000`). |
+| `-injectdlls <A,B,C>` | Loads extra DLLs at startup, separated by commas. |
 
 > [!TIP]
-> Combine with Unity's built-in `-popupwindow` flag to keep instances borderless without snapping back to a normal windowed border.
+> Add Unity's built-in `-popupwindow` argument alongside `-screen-width` / `-screen-height` to run borderless without the game restoring window borders.
 
 ---
 
 ## Building from Source
 
-Prerequisites:
-- Windows with Visual Studio 2019/2022/vNext (with C++ Desktop Development tools installed).
+Requires Windows and Visual Studio 2019/2022 with C++ Desktop Development tools.
 
-To build both `x64` and `x86` binaries:
 ```cmd
 build.bat
 ```
-Output binaries are generated in `bin\x64\NucleusUnityFixes.asi` and `bin\x86\NucleusUnityFixes.asi`.
+
+Outputs `bin\x64\NucleusUnityFixes.asi` and `bin\x86\NucleusUnityFixes.asi`.
 
 You can also build with CMake:
 ```cmd
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
+
+---
+
+## License
+
+Licensed under the [GNU General Public License v3.0](LICENSE). Third-party libraries under `third_party/` keep their original licenses.
